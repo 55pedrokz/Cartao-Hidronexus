@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidronexus</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="card-wrapper">
+        <div class="card-glass">
+            
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/5512991047473&bgcolor=ffffff" alt="QR">
+            </div>
+
+            <div class="spacer"></div>
+
+            <div class="content">
+                
+                <div class="avatar-container fade-in delay-1">
+                    <div class="ripple-1"></div>
+                    <div class="ripple-2"></div>
+                    <img src="img/perfil.jpeg" alt="Hidronexus Profile" class="avatar">
+                </div>
+
+                <div class="text-info fade-in delay-2">
+                    <h1 class="main-title">HIDRONEXUS</h1>
+                    <div class="badge-cnpj">CNPJ: 53.617.308/0001-47</div>
+                    <h2 class="sub-title">Soluçoes Para o Uso Tecnológico e Sustentável da Água</h2>
+                </div>
+
+                <div class="action-bar fade-in delay-3">
+                    <a href="https://wa.me/5512991047473" target="_blank" class="action-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://instagram.com/hidro_nexus" target="_blank" class="action-btn instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://hidronexus.vercel.app/" target="_blank" class="action-btn site">
+                        <i class="fas fa-globe"></i>
+                    </a>
+                    <a href="mailto:hidronexus@hotmail.com.br" class="action-btn email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+
+                <div class="line-separator fade-in delay-3"></div>
+
+                <div class="services-wrapper fade-in delay-4">
+                    <h3>Especialidades</h3>
+                    <div class="tags-container">
+                        <span class="tag">Manutenção de Poços</span>
+                        <span class="tag">Análise de Água</span>
+                        <span class="tag">Painéis Elétricos</span>
+                        <span class="tag">Limpeza de Caixas D'Água</span>
+                        <span class="tag">Instalação e Troca de Bombas</span>
+                        <span class="tag">Teste de Vazão e Analise de Rendimento</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary fade-in delay-5" onclick="shareCard()">
+                    <i class="fas fa-share-nodes"></i> Compartilhar
+                </button>
+
+                <footer class="fade-in delay-5">
+                    <p>© 2026 Hidronexus. Todos os direitos reservados.</p>
+                    <p>Desenvolvido por <a href="https://www.instagram.com/55pedrokz" target="_blank">Pedro Libanio</a></p>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function shareCard() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Hidronexus Digital',
+                    text: 'Hidronexus - Soluções em Água. Acesse:',
+                    url: window.location.href
+                });
+            } else {
+                alert('Link copiado!');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+/* =========================================
+   1. CORES E VARIÁVEIS (PALETA NEON HYDRO)
+   ========================================= */
+:root {
+    --color-bg: #050505;
+    --color-glass: rgba(10, 20, 40, 0.65); /* Vidro escuro azulado */
+    --color-border: rgba(255, 255, 255, 0.1);
+    
+    /* Cores Neon */
+    --neon-blue: #00f2ff;
+    --neon-dark: #006aff;
+    --text-white: #ffffff;
+    --text-silver: #c0c0c0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+/* =========================================
+   2. FUNDO IMERSIVO
+   ========================================= */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-bg);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Imagem de Fundo Fixa */
+.bg-image {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('img/fundohidronexus.png'); /* SEU PNG AQUI */
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+}
+
+/* Overlay (Degradê preto para garantir leitura) */
+.bg-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.85));
+    backdrop-filter: blur(4px);
+    z-index: -1;
+}
+
+/* =========================================
+   3. O CARTÃO DE VIDRO (ULTRA GLASS)
+   ========================================= */
+.card-wrapper {
+    width: 100%;
+    max-width: 380px;
+    perspective: 1000px; /* Para efeitos 3D sutis */
+}
+
+.card-glass {
+    position: relative;
+    width: 100%;
+    min-height: 700px;
+    
+    /* O Vidro */
+    background: var(--color-glass);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    
+    border-radius: 40px;
+    /* Borda brilhante sutil */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 
+        0 40px 80px rgba(0, 0, 0, 0.6), /* Sombra profunda */
+        inset 0 0 20px rgba(255, 255, 255, 0.05); /* Brilho interno */
+    
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+/* Efeito de luz no topo do cartão */
+.card-glass::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+    opacity: 0.7;
+}
+
+/* =========================================
+   4. ELEMENTOS INTERNOS
+   ========================================= */
+
+.spacer { height: 160px; } /* Espaço para ver o fundo no topo */
+
+.content {
+    padding: 0 30px 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    /* Fundo gradiente suave na parte de baixo para leitura */
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4));
+    border-radius: 0 0 40px 40px;
+}
+
+/* QR Code */
+.qr-box {
+    position: absolute;
+    top: 25px; right: 25px;
+    background: rgba(255,255,255,0.95);
+    padding: 5px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px var(--neon-blue);
+    z-index: 10;
+}
+.qr-box img { width: 45px; display: block; }
+
+/* Avatar (Foto) */
+.avatar-container {
+    position: relative;
+    width: 140px; height: 140px;
+    margin-top: -70px; /* Sobe para ficar entre o vidro e o topo */
+    margin-bottom: 20px;
+    z-index: 5;
+}
+
+.avatar {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255,255,255,0.8);
+    position: relative;
+    z-index: 2;
+    background: #000;
+}
+
+/* Ondas (Ripples) atrás da foto */
+.ripple-1, .ripple-2 {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 1px solid var(--neon-blue);
+    opacity: 0;
+    z-index: 1;
+}
+.ripple-1 { animation: ripple 3s infinite linear; }
+.ripple-2 { animation: ripple 3s infinite linear 1.5s; }
+
+/* Tipografia */
+.main-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+    
+    /* Efeito de Texto Dourado/Metálico Azul */
+    background: linear-gradient(135deg, #fff 30%, var(--neon-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.badge-cnpj {
+    font-size: 0.7rem;
+    background: rgba(255,255,255,0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: var(--text-silver);
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.sub-title {
+    color: var(--neon-blue);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.4);
+}
+
+/* =========================================
+   5. BOTÕES DE AÇÃO (ÍCONES)
+   ========================================= */
+.action-bar {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.action-btn {
+    width: 55px; height: 55px;
+    border-radius: 18px;
+    /* Vidro fosco nos botões */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.4rem;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito Hover Individual */
+.action-btn:hover {
+    transform: translateY(-5px);
+    color: #000;
+    border-color: transparent;
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+/* Preenchimento colorido ao passar o mouse */
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--neon-blue);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.action-btn:hover::before { opacity: 1; }
+
+.line-separator {
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   6. SERVIÇOS (TAGS)
+   ========================================= */
+.services-wrapper h3 {
+    font-size: 0.8rem;
+    color: var(--text-silver);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tag {
+    font-size: 0.85rem;
+    color: #fff;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    transition: 0.3s;
+    cursor: default;
+}
+
+.tag:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* =========================================
+   7. BOTÃO COMPARTILHAR (CTA)
+   ========================================= */
+.btn-primary {
+    margin-top: 35px;
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 18px;
+    
+    /* Gradiente Poderoso */
+    background: linear-gradient(90deg, var(--neon-dark), #00c3ff);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+    box-shadow: 0 10px 20px rgba(0, 100, 255, 0.3);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(0, 242, 255, 0.4);
+    filter: brightness(1.1);
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.3);
+}
+
+/* =========================================
+   8. ANIMAÇÕES (KEYFRAMES)
+   ========================================= */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ripple {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+.fade-in {
+    animation: fadeInUp 0.8s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
+    opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.25s; }
+.delay-3 { animation-delay: 0.4s; }
+.delay-4 { animation-delay: 0.55s; }
+.delay-5 { animation-delay: 0.7s; }
