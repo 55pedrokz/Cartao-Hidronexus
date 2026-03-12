@@ -88,8 +88,32 @@ body {
 }
 
 /* =========================================
-   4. ELEMENTOS INTERNOS
+   4. ELEMENTOS INTERNOS (CREDENCIAIS, AVATAR, TEXTOS)
    ========================================= */
+
+/* Novos Balões CRT e CRQ */
+.credential-badge {
+    position: absolute;
+    top: 25px;
+    background: rgba(0, 242, 255, 0.05); /* Fundo levemente azulado */
+    border: 1px solid var(--neon-blue); /* Borda azul neon */
+    color: var(--neon-blue); /* Texto azul neon */
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.2); /* Efeito de brilho */
+    z-index: 10;
+    letter-spacing: 1px;
+}
+
+.credential-badge.left {
+    left: 20px;
+}
+
+.credential-badge.right {
+    right: 20px;
+}
 
 .spacer { height: 160px; } /* Espaço para ver o fundo no topo */
 
@@ -103,18 +127,6 @@ body {
     background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4));
     border-radius: 0 0 40px 40px;
 }
-
-/* QR Code */
-.qr-box {
-    position: absolute;
-    top: 25px; right: 25px;
-    background: rgba(255,255,255,0.95);
-    padding: 5px;
-    border-radius: 12px;
-    box-shadow: 0 0 15px var(--neon-blue);
-    z-index: 10;
-}
-.qr-box img { width: 45px; display: block; }
 
 /* Avatar (Foto) */
 .avatar-container {
